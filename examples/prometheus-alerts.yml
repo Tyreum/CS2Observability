@@ -1,0 +1,55 @@
+# Add to ~/monitoring/prometheus/prometheus.yml (or a separate rules file):
+#
+# rule_files:
+#   - /etc/prometheus/rules/cs2-alerts.yml
+#
+# Mount this file in your Prometheus container, then reload:
+#   cd ~/monitoring && docker compose kill -s SIGHUP prometheus
+
+groups:
+  - name: cs2-observability
+    rules:
+      - alert: CS2ServerDown
+        expr: cs2_server_up{job="cs2"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CS2 server offline ({{ $labels.instance }})"
+          description: "cs2_server_up is 0 for more than 2 minutes."
+
+      - alert: CS2ScrapeFailed
+        expr: up{job="cs2"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CS2 metrics scrape failed ({{ $labels.instance }})"
+          description: "Prometheus cannot scrape CS2Observability on port 9101."
+
+      - alert: CS2NoPlayers
+        expr: cs2_server_up{job="cs2"} == 1 and cs2_players{job="cs2"} == 0
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CS2 server empty ({{ $labels.instance }})"
+          description: "No human players connected for 30 minutes."
+
+      - alert: CS2HighContainerCpu
+        expr: rate(container_cpu_usage_seconds_total{name="cs2-modded-server"}[5m]) * 100 > 90
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CS2 container CPU high"
+          description: "Container CPU above 90% for 10 minutes."
+
+      - alert: CS2HighContainerMemory
+        expr: container_memory_working_set_bytes{name="cs2-modded-server"} > 3e9
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CS2 container memory high"
+          description: "Container working set above 3 GB for 10 minutes."

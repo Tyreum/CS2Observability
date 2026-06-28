@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>CS2Observability</RootNamespace>
+    <AssemblyName>CS2Observability</AssemblyName>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- CounterStrikeSharp loads plugin DLLs from a flat folder; copy prometheus-net closure only -->
+  <Target Name="CopyPrometheusRuntimeDependencies" AfterTargets="Build">
+    <Copy SourceFiles="$(Pkgprometheus-net)\lib\net7.0\Prometheus.NetStandard.dll" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(PkgMicrosoft_Extensions_ObjectPool)\lib\net7.0\Microsoft.Extensions.ObjectPool.dll" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(PkgMicrosoft_Extensions_Http)\lib\netcoreapp3.1\Microsoft.Extensions.Http.dll" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="CounterStrikeSharp.API" Version="1.0.368" />
+    <PackageReference Include="GameModeManager.Shared" Version="1.0.63">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="prometheus-net" Version="8.2.1" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.Extensions.ObjectPool" Version="7.0.0" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="3.1.0" GeneratePathProperty="true" />
+  </ItemGroup>
+
+</Project>
+

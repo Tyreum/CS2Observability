@@ -1,0 +1,51 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local plugin testing
+*.dll
+*.pdb
+!src/**/*.dll
+
+# Environment and secrets
+.env
+.env.*
+*.local.json
+secrets.json
+
+# Logs
+*.log
+
+# Cursor / editor
+.cursor/

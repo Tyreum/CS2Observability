@@ -1,0 +1,29 @@
+# Add this job to ~/monitoring/prometheus/prometheus.yml
+#
+# Pick ONE target that matches your layout (Prometheus runs in Docker on Linux):
+#
+#   A) CS2 published 9101 on the host (9101:9101) — use Docker bridge gateway:
+#        targets: ['172.17.0.1:9101']
+#
+#   B) Prometheus and CS2 on the same Docker network — use container name:
+#        targets: ['cs2-modded-server:9101']
+#
+#   C) host.docker.internal — Docker Desktop (Win/Mac) or Linux with extra_hosts:
+#        extra_hosts: ["host.docker.internal:host-gateway"]  # on prometheus service
+#        targets: ['host.docker.internal:9101']
+#
+# Do NOT use localhost:9101 from inside the Prometheus container — that points at
+# Prometheus itself, not the CS2 container.
+
+  - job_name: 'cs2'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['172.17.0.1:9101']   # option A; change if your gateway differs
+        labels:
+          instance: 'cs2-modded-server'
+
+# Reload after editing:
+#   cd ~/monitoring && docker compose kill -s SIGHUP prometheus
+
+# Verify target is UP:
+#   http://mamut.in:9090/targets

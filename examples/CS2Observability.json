@@ -1,0 +1,9 @@
+{
+  "HttpPort": 9101,
+  "HttpBindAddress": "*",
+  "MetricsEnabled": true,
+  "StructuredLoggingEnabled": true,
+  "UseGameModeManager": true,
+  "RefreshIntervalSeconds": 1,
+  "MaxEventHistory": 100
+}
